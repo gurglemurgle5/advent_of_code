@@ -70,6 +70,13 @@ impl InputManager {
             input
         }
     }
+
+    pub fn get_input_path(&self, year: u16, day: u8) -> PathBuf {
+        let mut path = cache_dir();
+        path.extend([year.to_string(), day.to_string()]);
+        path.add_extension("txt");
+        path
+    }
 }
 
 impl Default for InputManager {

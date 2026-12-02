@@ -24,11 +24,7 @@ impl Day for Day5 {
         let ids: Vec<u64> = ids.lines().map(|line| line.parse().unwrap()).collect();
         let safe = ids
             .iter()
-            .filter(|id| {
-                ranges
-                    .iter()
-                    .fold(false, |safe, range| range.contains(id) || safe)
-            })
+            .filter(|id| ranges.iter().any(|range| range.contains(id)))
             .count();
         safe.to_string()
     }

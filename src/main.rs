@@ -24,6 +24,10 @@ enum Commands {
         year: u16,
         day: u8,
     },
+    GetInputPath {
+        year: u16,
+        day: u8,
+    },
     Bench {
         year: u16,
         day: u8,
@@ -55,6 +59,11 @@ fn main() {
             }
             let input = input_manager.get_input(year, day);
             print!("{input}");
+        }
+        Commands::GetInputPath { year, day } => {
+            // TODO: download input if it hasn't been downloaded yet
+            let input_path = input_manager.get_input_path(year, day);
+            println!("{}", input_path.display());
         }
         Commands::Bench { year, day, runs } => {
             if let Some(day_handle) = get_day(year, day) {

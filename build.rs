@@ -125,6 +125,8 @@ fn main() {
             let mut year_path = source_path.clone();
             year_path.push(format!("year{year}"));
 
+            println!("cargo::rerun-if-changed={}", year_path.display());
+
             let mut year_out_path = out_path();
             year_out_path.push(format!("year{year}"));
             let _ = fs::create_dir(year_out_path); // might already exist
