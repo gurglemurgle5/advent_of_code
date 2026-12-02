@@ -22,14 +22,11 @@ impl Day for Day1 {
         let mut counts: Vec<_> = counts.into_iter().collect();
         counts.sort_by_key(|(_, val)| *val);
         counts.reverse();
-        format!(
-            "{}",
-            counts
-                .iter()
-                .copied()
-                .take(3)
-                .fold(1, |acc, elem| acc * elem.0)
-        )
+        counts
+            .into_iter()
+            .take(3)
+            .fold(1, |acc, elem| acc * elem.0)
+            .to_string()
     }
 
     fn part2(&self) -> String {
@@ -41,13 +38,10 @@ impl Day for Day1 {
 
         let mut counts: Vec<_> = counts.into_iter().collect();
         counts.sort_by_key(|(_, val)| *val);
-        format!(
-            "{}",
-            counts
-                .iter()
-                .copied()
-                .take(3)
-                .fold(1, |acc, elem| acc * elem.0)
-        )
+        counts
+            .into_iter()
+            .take(3)
+            .fold(1, |acc, elem| acc * elem.0)
+            .to_string()
     }
 }
