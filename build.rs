@@ -32,7 +32,7 @@ impl ToTokens for Year {
                 impl Year for #year_struct_ident {
                     fn day(day: u8) -> Option<DayHandle> {
                         Some(match day {
-                            #( #day_numbers => #day_mod_idents::#day_struct_idents::handle(), )*
+                            #( #day_numbers => DayHandle::new(#day_mod_idents::#day_struct_idents::init), )*
                             _ => return None,
                         })
                     }

@@ -74,13 +74,6 @@ where
     fn part2(&self) -> String {
         "Unimplimented".to_string()
     }
-
-    fn handle() -> DayHandle
-    where
-        Self: Sized,
-    {
-        DayHandle::new(Self::init)
-    }
 }
 
 pub struct DayHandle {
@@ -90,7 +83,7 @@ pub struct DayHandle {
 type DayFn = dyn Fn(&str) -> Box<dyn Day>;
 
 impl DayHandle {
-    fn new<T: Fn(&str) -> Box<dyn Day> + 'static>(fun: T) -> DayHandle {
+    pub fn new<T: Fn(&str) -> Box<dyn Day> + 'static>(fun: T) -> DayHandle {
         DayHandle {
             day_fn: Box::new(fun),
         }
