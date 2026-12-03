@@ -23,7 +23,7 @@ impl Day for Day3 {
                 for x2 in (x + 1)..grid.width() {
                     let y2 = y + x2 - x;
                     if y2 >= grid.height() {
-                        continue;
+                        break;
                     }
 
                     if grid[(x2, y)] == '#' && grid[(x, y2)] == '#' && grid[(x2, y2)] == '#' {
