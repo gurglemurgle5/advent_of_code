@@ -1,7 +1,7 @@
 pub mod grid;
 pub mod input_manager;
 pub mod intcode;
-pub mod predude;
+pub mod prelude;
 
 use std::ops::RangeInclusive;
 

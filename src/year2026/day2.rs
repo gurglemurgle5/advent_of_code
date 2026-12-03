@@ -1,6 +1,6 @@
 use std::iter::repeat_n;
 
-use aoc_utils::predude::*;
+use aoc_utils::prelude::*;
 
 const WAYPOINTS: [char; 6] = ['r', 'o', 'y', 'g', 'b', 'v'];
 const WAYPOINTS_REVERSE: [char; 6] = {
@@ -61,5 +61,26 @@ impl Day for Day2 {
             }
         }
         dist.to_string()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_part1() {
+        assert_eq!(Day2::init("obbvb").part1(), "16");
+        assert_eq!(Day2::init("roygbv").part1(), "11");
+        assert_eq!(Day2::init("vbgyor").part1(), "30");
+        assert_eq!(Day2::init("vvvvvv").part1(), "35");
+    }
+
+    #[test]
+    fn test_part2() {
+        assert_eq!(Day2::init("rybryb").part2(), "32");
+        assert_eq!(Day2::init("vrvbvg").part2(), "33");
+        assert_eq!(Day2::init("groovyyoyo").part2(), "55");
+        assert_eq!(Day2::init("roygbvroygbvroygbv").part2(), "103");
     }
 }

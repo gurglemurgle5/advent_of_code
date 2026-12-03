@@ -1,6 +1,6 @@
 use std::collections::HashMap;
 
-use aoc_utils::predude::*;
+use aoc_utils::prelude::*;
 
 pub struct Day1(String);
 
@@ -43,5 +43,74 @@ impl Day for Day1 {
             .take(3)
             .fold(1, |acc, elem| acc * elem.0)
             .to_string()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_part1() {
+        assert_eq!(
+            Day1::init(
+                "57
+57
+55
+57
+76
+78
+57
+45
+43
+78
+43
+76
+43
+78
+57
+45
+57
+76
+43
+43
+76
+"
+            )
+            .part1(),
+            "186276"
+        );
+    }
+
+    #[test]
+    fn test_part2() {
+        assert_eq!(
+            Day1::init(
+                "57
+57
+55
+57
+76
+78
+57
+45
+43
+78
+43
+76
+43
+78
+57
+45
+57
+76
+43
+43
+76
+"
+            )
+            .part2(),
+            "193050"
+        );
     }
 }

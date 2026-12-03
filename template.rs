@@ -1,4 +1,4 @@
-use aoc_utils::Day;
+use aoc_utils::prelude::*;
 
 pub struct Day_(String);
 

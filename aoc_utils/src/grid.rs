@@ -28,6 +28,18 @@ impl<'a, T> Grid<T> {
         &mut self.data
     }
 
+    pub fn get(&self, x: usize, y: usize) -> Option<&T> {
+        let width = self.width();
+        let height = self.height();
+        if x >= width {
+            return None;
+        }
+        if y >= height {
+            return None;
+        }
+        Some(&self.data()[y * width + x])
+    }
+
     pub fn row(&self, row: usize) -> &[T] {
         let width = self.width();
         assert!(row < self.height());
