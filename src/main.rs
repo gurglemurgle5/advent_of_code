@@ -67,13 +67,20 @@ fn main() {
         Commands::Bench { year, day, runs } => {
             if let Some(day_handle) = get_day(year, day) {
                 let input = input_manager.get_input(year, day);
+
                 let now = Instant::now();
                 for _ in 0..runs {
                     black_box(day_handle.part1(&input));
+                }
+                let duration = now.elapsed();
+                println!("Part 1 - Average duration: {:?}", duration / runs);
+
+                let now = Instant::now();
+                for _ in 0..runs {
                     black_box(day_handle.part2(&input));
                 }
                 let duration = now.elapsed();
-                println!("Time elapsed: {:?}", duration / runs);
+                println!("Part 2 - Average duration: {:?}", duration / runs);
             } else {
                 eprintln!("Day specified not implemented!");
                 exit(1);

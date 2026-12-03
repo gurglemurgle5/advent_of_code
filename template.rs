@@ -5,11 +5,11 @@ pub struct Day_;
 impl Day for Day_ {
     type Output = i32;
 
-    fn part1(&self) -> Self::Output {
+    fn part1(input: &str) -> Self::Output {
         todo!();
     }
 
-    fn part2(&self) -> Self::Output {
+    fn part2(input: &str) -> Self::Output {
         todo!();
     }
 }
