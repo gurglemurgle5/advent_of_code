@@ -53,14 +53,13 @@ impl Day for Day3 {
                 }
                 for x2 in (x + 1)..grid.width() {
                     for y2 in (y)..grid.height() {
+                        if grid[(x2, y2)] == '.' {
+                            continue;
+                        }
                         let Some((x3, y3, x4, y4)) = calc(x, y, x2, y2) else {
                             continue;
                         };
-                        if grid.get(x, y) == Some(&'#')
-                            && grid.get(x2, y2) == Some(&'#')
-                            && grid.get(x3, y3) == Some(&'#')
-                            && grid.get(x4, y4) == Some(&'#')
-                        {
+                        if grid.get(x3, y3) == Some(&'#') && grid.get(x4, y4) == Some(&'#') {
                             total += 1;
                         }
                     }
@@ -73,25 +72,13 @@ impl Day for Day3 {
 }
 
 fn calc(x1: usize, y1: usize, x2: usize, y2: usize) -> Option<(usize, usize, usize, usize)> {
-    let x1 = x1 as i32;
-    let y1 = y1 as i32;
-    let x2 = x2 as i32;
-    let y2 = y2 as i32;
+    let x3 = (x1 + y1).checked_sub(y2)?;
+    let y3 = (y1 + x2).checked_sub(x1)?;
 
-    let x3 = x1 - (y2 - y1);
-    let y3 = y1 + (x2 - x1);
+    let x4 = (x2 + y1).checked_sub(y2)?;
+    let y4 = (y2 + x2).checked_sub(x1)?;
 
-    let x4 = x2 - (y2 - y1);
-    let y4 = y2 + (x2 - x1);
-
-    // dbg!((x1, y1, x2, y2, x3, y3, x4, y4));
-
-    Some((
-        x3.try_into().ok()?,
-        y3.try_into().ok()?,
-        x4.try_into().ok()?,
-        y4.try_into().ok()?,
-    ))
+    Some((x3, y3, x4, y4))
 }
 
 #[cfg(test)]
