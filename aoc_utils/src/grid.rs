@@ -115,15 +115,19 @@ impl<T> IndexMut<(usize, usize)> for Grid<T> {
 }
 
 impl FromStr for Grid<char> {
-    type Err = ();
+    type Err = !;
+
     fn from_str(s: &str) -> Result<Self, Self::Err> {
-        let width = s.lines().map(|line| line.chars().count()).max().ok_or(())?;
+        let width = s
+            .lines()
+            .map(|line| line.chars().count())
+            .max()
+            .unwrap_or_default();
         let height = s.lines().count();
         let data: Box<[char]> = s
             .lines()
             .flat_map(|line| line.chars().chain(repeat(' ')).take(width))
             .collect();
-        assert_eq!(data.len(), width * height);
         Ok(Grid {
             width,
             height,
