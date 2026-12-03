@@ -1,7 +1,11 @@
 //! Get aoc input
 
 use reqwest::blocking::Client;
-use std::{env, fs, io::Write, path::PathBuf};
+use std::{
+    env, fs,
+    io::{self, Write},
+    path::PathBuf,
+};
 
 /// Manages retriving AOC inputs
 pub struct InputManager {
@@ -10,8 +14,16 @@ pub struct InputManager {
 }
 
 impl InputManager {
+    // TODO: this should have a better name that more clearly implies that data is read from
+    // the filesystem
+    #[expect(clippy::new_without_default)]
     pub fn new() -> InputManager {
-        Self::default()
+        let _ = fs::create_dir_all(cache_dir());
+        let client = reqwest::blocking::Client::builder().build().unwrap();
+
+        let token = fs::read_to_string(token_path()).ok();
+
+        InputManager { client, token }
     }
 
     pub fn token(&self) -> Option<&str> {
@@ -19,25 +31,22 @@ impl InputManager {
     }
 
     pub fn set_token(&mut self, token: String) {
-        // TODO: better error handling
-        if let Ok(mut file) = fs::OpenOptions::new()
-            .write(true)
-            .create(true)
-            .truncate(true)
-            .open(token_path())
-        {
-            let _ = file.write_all(token.as_bytes());
-        }
+        let _ = Self::write_token_to_file(&token);
         self.token = Some(token);
     }
 
-    /// get aoc input
-    /// year should be a year between 2015 and 2024
-    /// day should be a day between 1 and 25
+    fn write_token_to_file(token: &str) -> io::Result<()> {
+        let mut file = fs::OpenOptions::new()
+            .write(true)
+            .create(true)
+            .truncate(true)
+            .open(token_path())?;
+
+        file.write_all(token.as_bytes())
+    }
+
     pub fn get_input(&self, year: u16, day: u8) -> String {
         let token = self.token.as_ref().expect("token not yet set!");
-        assert!(year >= 2015);
-        assert!((1..=25).contains(&day));
 
         let mut path = cache_dir();
         path.extend([year.to_string(), day.to_string()]);
@@ -76,17 +85,6 @@ impl InputManager {
         path.extend([year.to_string(), day.to_string()]);
         path.add_extension("txt");
         path
-    }
-}
-
-impl Default for InputManager {
-    fn default() -> Self {
-        let _ = fs::create_dir_all(cache_dir());
-        let client = reqwest::blocking::Client::builder().build().unwrap();
-
-        let token = fs::read_to_string(token_path()).ok();
-
-        InputManager { client, token }
     }
 }
 
