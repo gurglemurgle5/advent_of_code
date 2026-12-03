@@ -2,17 +2,12 @@ use std::collections::HashSet;
 
 use aoc_utils::Day;
 
-pub struct Day3(String);
+pub struct Day3;
 
 impl Day for Day3 {
-    fn init(input: &str) -> Box<dyn Day>
-    where
-        Self: Sized,
-    {
-        Box::new(Self(input.into()))
-    }
+    type Output = usize;
 
-    fn part1(&self) -> String {
+    fn part1(input: &str) -> Self::Output {
         let mut visited = HashSet::new();
 
         let mut x = 0;
@@ -20,7 +15,7 @@ impl Day for Day3 {
 
         visited.insert((x, y));
 
-        for char in self.0.chars() {
+        for char in input.chars() {
             match char {
                 '^' => y += 1,
                 'v' => y -= 1,
@@ -31,10 +26,10 @@ impl Day for Day3 {
             visited.insert((x, y));
         }
 
-        visited.len().to_string()
+        visited.len()
     }
 
-    fn part2(&self) -> String {
+    fn part2(input: &str) -> Self::Output {
         let mut visited = HashSet::new();
 
         let mut x1 = 0;
@@ -44,7 +39,7 @@ impl Day for Day3 {
 
         visited.insert((0, 0));
 
-        for (i, char) in self.0.chars().enumerate() {
+        for (i, char) in input.chars().enumerate() {
             if i % 2 == 0 {
                 match char {
                     '^' => y1 += 1,
@@ -66,7 +61,7 @@ impl Day for Day3 {
             }
         }
 
-        visited.len().to_string()
+        visited.len()
     }
 }
 
@@ -76,15 +71,15 @@ mod tests {
 
     #[test]
     fn test_part1() {
-        assert_eq!(Day3::init(">").part1(), "2");
-        assert_eq!(Day3::init("^>v<").part1(), "4");
-        assert_eq!(Day3::init("^v^v^v^v^v").part1(), "2");
+        assert_eq!(Day3::part1(">"), 2);
+        assert_eq!(Day3::part1("^>v<"), 4);
+        assert_eq!(Day3::part1("^v^v^v^v^v"), 2);
     }
 
     #[test]
     fn test_part2() {
-        assert_eq!(Day3::init("^v").part2(), "3");
-        assert_eq!(Day3::init("^>v<").part2(), "3");
-        assert_eq!(Day3::init("^v^v^v^v^v").part2(), "11");
+        assert_eq!(Day3::part2("^v"), 3);
+        assert_eq!(Day3::part2("^>v<"), 3);
+        assert_eq!(Day3::part2("^v^v^v^v^v"), 11);
     }
 }

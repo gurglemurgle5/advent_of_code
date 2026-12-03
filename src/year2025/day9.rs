@@ -1,18 +1,12 @@
 use aoc_utils::Day;
 
-pub struct Day9(String);
+pub struct Day9;
 
 impl Day for Day9 {
-    fn init(input: &str) -> Box<dyn Day>
-    where
-        Self: Sized,
-    {
-        Box::new(Self(input.into()))
-    }
+    type Output = u64;
 
-    fn part1(&self) -> String {
-        let tiles: Vec<(u64, u64)> = self
-            .0
+    fn part1(input: &str) -> u64 {
+        let tiles: Vec<(u64, u64)> = input
             .lines()
             .map(|line| {
                 let (x, y) = line.split_once(',').unwrap();
@@ -32,12 +26,11 @@ impl Day for Day9 {
             }
         }
 
-        sizes.iter().max().unwrap().0.to_string()
+        sizes.iter().max().unwrap().0
     }
 
-    fn part2(&self) -> String {
-        let tiles: Vec<(u64, u64)> = self
-            .0
+    fn part2(input: &str) -> u64 {
+        let tiles: Vec<(u64, u64)> = input
             .lines()
             .map(|line| {
                 let (x, y) = line.split_once(',').unwrap();
@@ -111,7 +104,7 @@ impl Day for Day9 {
             }
         }
 
-        sizes.iter().max().unwrap().0.to_string()
+        sizes.iter().max().unwrap().0
     }
 }
 
@@ -122,7 +115,7 @@ mod tests {
     #[test]
     fn test_part1() {
         assert_eq!(
-            Day9::init(
+            Day9::part1(
                 "7,1
 11,1
 11,7
@@ -132,16 +125,15 @@ mod tests {
 2,3
 7,3
 "
-            )
-            .part1(),
-            "50"
+            ),
+            50
         );
     }
 
     #[test]
     fn test_part2() {
         assert_eq!(
-            Day9::init(
+            Day9::part2(
                 "7,1
 11,1
 11,7
@@ -151,9 +143,8 @@ mod tests {
 2,3
 7,3
 "
-            )
-            .part2(),
-            "24"
+            ),
+            24
         );
     }
 }

@@ -2,35 +2,30 @@ use std::num::Wrapping;
 
 use aoc_utils::Day;
 
-pub struct Day4(String);
+pub struct Day4;
 
 impl Day for Day4 {
-    fn init(input: &str) -> Box<dyn Day>
-    where
-        Self: Sized,
-    {
-        Box::new(Self(input.into()))
-    }
+    type Output = i32;
 
-    fn part1(&self) -> String {
-        let input = self.0.trim();
+    fn part1(input: &str) -> i32 {
+        let input = input.trim();
         let mut num = 0;
         loop {
             let hash = md5(format!("{input}{num}").as_bytes());
             if &hash[0..5] == "00000" {
-                return num.to_string();
+                return num;
             }
             num += 1;
         }
     }
 
-    fn part2(&self) -> String {
-        let input = self.0.trim();
+    fn part2(input: &str) -> i32 {
+        let input = input.trim();
         let mut num = 0;
         loop {
             let hash = md5(format!("{input}{num}").as_bytes());
             if &hash[0..6] == "000000" {
-                return num.to_string();
+                return num;
             }
             num += 1;
         }
@@ -151,7 +146,7 @@ mod tests {
     #[test]
     #[ignore]
     fn test_part1() {
-        assert_eq!(Day4::init("abcdef").part1(), "609043");
-        assert_eq!(Day4::init("pqrstuv").part1(), "1048970");
+        assert_eq!(Day4::part1("abcdef"), 609043);
+        assert_eq!(Day4::part1("pqrstuv"), 1048970);
     }
 }

@@ -2,18 +2,13 @@ use std::ops::RangeInclusive;
 
 use aoc_utils::{Day, range_reduce};
 
-pub struct Day5(String);
+pub struct Day5;
 
 impl Day for Day5 {
-    fn init(input: &str) -> Box<dyn Day>
-    where
-        Self: Sized,
-    {
-        Box::new(Self(input.into()))
-    }
+    type Output = u64;
 
-    fn part1(&self) -> String {
-        let (ranges, ids) = self.0.split_once("\n\n").unwrap();
+    fn part1(input: &str) -> u64 {
+        let (ranges, ids) = input.split_once("\n\n").unwrap();
         let ranges: Vec<RangeInclusive<u64>> = ranges
             .lines()
             .map(|line| {
@@ -26,11 +21,11 @@ impl Day for Day5 {
             .iter()
             .filter(|id| ranges.iter().any(|range| range.contains(id)))
             .count();
-        safe.to_string()
+        safe as u64
     }
 
-    fn part2(&self) -> String {
-        let (ranges, _) = self.0.split_once("\n\n").unwrap();
+    fn part2(input: &str) -> u64 {
+        let (ranges, _) = input.split_once("\n\n").unwrap();
         let ranges: Vec<RangeInclusive<u64>> = ranges
             .lines()
             .map(|line| {
@@ -44,7 +39,6 @@ impl Day for Day5 {
             .into_iter()
             .map(|range| range.end() - range.start() + 1)
             .sum::<u64>()
-            .to_string()
     }
 }
 
@@ -55,7 +49,7 @@ mod tests {
     #[test]
     fn test_part1() {
         assert_eq!(
-            Day5::init(
+            Day5::part1(
                 "3-5
 10-14
 16-20
@@ -68,16 +62,15 @@ mod tests {
 17
 32
 "
-            )
-            .part1(),
-            "3"
+            ),
+            3
         );
     }
 
     #[test]
     fn test_part2() {
         assert_eq!(
-            Day5::init(
+            Day5::part2(
                 "3-5
 10-14
 16-20
@@ -90,9 +83,8 @@ mod tests {
 17
 32
 "
-            )
-            .part2(),
-            "14"
+            ),
+            14
         );
     }
 }

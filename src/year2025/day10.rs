@@ -4,18 +4,13 @@ use aoc_utils::Day;
 // https://www.reddit.com/r/adventofcode/comments/1pk87hl/2025_day_10_part_2_bifurcate_your_way_to_victory/
 // because i do not like this problem and i don't wanna deal with it anymore
 
-pub struct Day10(String);
+pub struct Day10;
 
 impl Day for Day10 {
-    fn init(input: &str) -> Box<dyn Day>
-    where
-        Self: Sized,
-    {
-        Box::new(Self(input.into()))
-    }
+    type Output = u64;
 
-    fn part1(&self) -> String {
-        self.0
+    fn part1(input: &str) -> u64 {
+        input
             .lines()
             .map(|line| {
                 let mut parts = line.split(' ');
@@ -63,16 +58,14 @@ impl Day for Day10 {
                 // to undo the display, we need to set all the lights to off (false)
                 // this is the same as starting from all off and changing it to the display
             })
-            .sum::<usize>()
-            .to_string()
+            .sum::<usize>() as u64
     }
 
-    fn part2(&self) -> String {
-        self.0
+    fn part2(input: &str) -> u64 {
+        input
             .lines()
             .map(get_lowest_buttons_pushed_for_joltage)
             .sum::<u64>()
-            .to_string()
     }
 }
 
@@ -230,28 +223,26 @@ mod tests {
     #[test]
     fn test_part1() {
         assert_eq!(
-            Day10::init(
+            Day10::part1(
                 "[.##.] (3) (1,3) (2) (2,3) (0,2) (0,1) {3,5,4,7}
 [...#.] (0,2,3,4) (2,3) (0,4) (0,1,2) (1,2,3,4) {7,5,12,7,2}
 [.###.#] (0,1,2,3,4) (0,3,4) (0,1,2,4,5) (1,2) {10,11,11,5,10,5}
 "
-            )
-            .part1(),
-            "7"
+            ),
+            7
         );
     }
 
     #[test]
     fn test_part2() {
         assert_eq!(
-            Day10::init(
+            Day10::part2(
                 "[.##.] (3) (1,3) (2) (2,3) (0,2) (0,1) {3,5,4,7}
 [...#.] (0,2,3,4) (2,3) (0,4) (0,1,2) (1,2,3,4) {7,5,12,7,2}
 [.###.#] (0,1,2,3,4) (0,3,4) (0,1,2,4,5) (1,2) {10,11,11,5,10,5}
 "
-            )
-            .part2(),
-            "33"
+            ),
+            33
         );
     }
 }

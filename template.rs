@@ -1,16 +1,15 @@
 use aoc_utils::prelude::*;
 
-pub struct Day_(String);
+pub struct Day_;
 
 impl Day for Day_ {
-    fn init(input: &str) -> Box<dyn Day>
-    where
-        Self: Sized,
-    {
-        Box::new(Self(input.into()))
+    type Output = i32;
+
+    fn part1(&self) -> Self::Output {
+        todo!();
     }
 
-    fn part1(&self) -> String {
+    fn part2(&self) -> Self::Output {
         todo!();
     }
 }
@@ -21,6 +20,6 @@ mod tests {
 
     #[test]
     fn test_part1() {
-        assert_eq!(Day_::init("TODO").part1(), "TODO");
+        assert_eq!(Day_::part1("TODO"), todo!());
     }
 }

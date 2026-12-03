@@ -2,18 +2,13 @@ use std::collections::{HashMap, HashSet};
 
 use aoc_utils::{Day, grid::Grid};
 
-pub struct Day7(String);
+pub struct Day7;
 
 impl Day for Day7 {
-    fn init(input: &str) -> Box<dyn Day>
-    where
-        Self: Sized,
-    {
-        Box::new(Self(input.into()))
-    }
+    type Output = i64;
 
-    fn part1(&self) -> String {
-        let grid: Grid<char> = self.0.parse().unwrap();
+    fn part1(input: &str) -> i64 {
+        let grid: Grid<char> = input.parse().unwrap();
         let mut beams: HashSet<usize> = HashSet::new();
         let mut splits = 0;
         beams.insert(
@@ -37,11 +32,11 @@ impl Day for Day7 {
             }
             beams = new_beams;
         }
-        splits.to_string()
+        splits
     }
 
-    fn part2(&self) -> String {
-        let grid: Grid<char> = self.0.parse().unwrap();
+    fn part2(input: &str) -> i64 {
+        let grid: Grid<char> = input.parse().unwrap();
         let beam = grid
             .row(0)
             .iter()
@@ -50,7 +45,7 @@ impl Day for Day7 {
             .unwrap()
             .0;
         let mut results = HashMap::new();
-        get_timelines(beam, &grid, 0, &mut results).to_string()
+        get_timelines(beam, &grid, 0, &mut results)
     }
 }
 
@@ -85,7 +80,7 @@ mod tests {
     #[test]
     fn test_part1() {
         assert_eq!(
-            Day7::init(
+            Day7::part1(
                 ".......S.......
 ...............
 .......^.......
@@ -103,16 +98,15 @@ mod tests {
 .^.^.^.^.^...^.
 ...............
 "
-            )
-            .part1(),
-            "21"
+            ),
+            21
         );
     }
 
     #[test]
     fn test_part2() {
         assert_eq!(
-            Day7::init(
+            Day7::part2(
                 ".......S.......
 ...............
 .......^.......
@@ -130,9 +124,8 @@ mod tests {
 .^.^.^.^.^...^.
 ...............
 "
-            )
-            .part2(),
-            "40"
+            ),
+            40
         );
     }
 }

@@ -2,55 +2,50 @@ use std::str::FromStr;
 
 use aoc_utils::Day;
 
-pub struct Day2(String);
+pub struct Day2;
 
 impl Day for Day2 {
-    fn init(input: &str) -> Box<dyn Day>
-    where
-        Self: Sized,
-    {
-        Box::new(Self(input.into()))
-    }
+    type Output = i32;
 
-    fn part1(&self) -> String {
-        let presents: Vec<Present> = self.0.lines().map(|line| line.parse().unwrap()).collect();
+    fn part1(input: &str) -> i32 {
+        let presents: Vec<Present> = input.lines().map(|line| line.parse().unwrap()).collect();
 
-        let total: u32 = presents
+        let total = presents
             .iter()
             .map(|present| present.surface_area_plus_slack())
             .sum();
 
-        total.to_string()
+        total
     }
 
-    fn part2(&self) -> String {
-        let presents: Vec<Present> = self.0.lines().map(|line| line.parse().unwrap()).collect();
+    fn part2(input: &str) -> i32 {
+        let presents: Vec<Present> = input.lines().map(|line| line.parse().unwrap()).collect();
 
-        let total: u32 = presents.iter().map(|present| present.ribbon()).sum();
+        let total = presents.iter().map(|present| present.ribbon()).sum();
 
-        total.to_string()
+        total
     }
 }
 
 struct Present {
-    l: u32,
-    w: u32,
-    h: u32,
+    l: i32,
+    w: i32,
+    h: i32,
 }
 
 impl Present {
-    fn surface_area_plus_slack(&self) -> u32 {
+    fn surface_area_plus_slack(&self) -> i32 {
         let lw = self.l * self.w;
         let wh = self.w * self.h;
         let hl = self.h * self.l;
         lw * 2 + wh * 2 + hl * 2 + lw.min(wh).min(hl)
     }
 
-    fn volume(&self) -> u32 {
+    fn volume(&self) -> i32 {
         self.l * self.w * self.h
     }
 
-    fn ribbon(&self) -> u32 {
+    fn ribbon(&self) -> i32 {
         let lw = (self.l + self.w) * 2;
         let wh = (self.w + self.h) * 2;
         let hl = (self.h + self.l) * 2;
@@ -62,7 +57,7 @@ impl FromStr for Present {
     type Err = ();
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
-        let dims: Vec<u32> = s.split('x').map(|num| num.parse().unwrap()).collect();
+        let dims: Vec<i32> = s.split('x').map(|num| num.parse().unwrap()).collect();
         Ok(Present {
             l: dims[0],
             w: dims[1],
@@ -77,13 +72,13 @@ mod tests {
 
     #[test]
     fn test_2x3x4() {
-        assert_eq!(Day2::init("2x3x4").part1(), "58");
-        assert_eq!(Day2::init("2x3x4").part2(), "34");
+        assert_eq!(Day2::part1("2x3x4"), 58);
+        assert_eq!(Day2::part2("2x3x4"), 34);
     }
 
     #[test]
     fn test_1x1x10() {
-        assert_eq!(Day2::init("1x1x10").part1(), "43");
-        assert_eq!(Day2::init("1x1x10").part2(), "14");
+        assert_eq!(Day2::part1("1x1x10"), 43);
+        assert_eq!(Day2::part2("1x1x10"), 14);
     }
 }

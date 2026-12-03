@@ -1,19 +1,14 @@
 use aoc_utils::{Day, grid::Grid};
 
-pub struct Day6(String);
+pub struct Day6;
 
 impl Day for Day6 {
-    fn init(input: &str) -> Box<dyn Day>
-    where
-        Self: Sized,
-    {
-        Box::new(Self(input.into()))
-    }
+    type Output = u64;
 
-    fn part1(&self) -> String {
+    fn part1(input: &str) -> u64 {
         let mut lists: Vec<Vec<u64>> = Vec::new();
 
-        for line in self.0.lines() {
+        for line in input.lines() {
             for (i, num) in line.split(' ').filter(|num| !num.is_empty()).enumerate() {
                 if num == "*" || num == "+" {
                     break;
@@ -25,8 +20,7 @@ impl Day for Day6 {
             }
         }
 
-        let ops: Vec<Ops> = self
-            .0
+        let ops: Vec<Ops> = input
             .lines()
             .last()
             .unwrap()
@@ -46,13 +40,13 @@ impl Day for Day6 {
                 Ops::Multiply => lists[i].iter().product(),
             };
         }
-        total.to_string()
+        total
     }
 
-    fn part2(&self) -> String {
+    fn part2(input: &str) -> u64 {
         let mut lists: Vec<Vec<u64>> = vec![vec![]];
 
-        let lines: Grid<char> = self.0.parse().unwrap();
+        let lines: Grid<char> = input.parse().unwrap();
         let mut col = 0;
         let mut relative_i = 0;
         for i in 0..lines.width() {
@@ -81,8 +75,7 @@ impl Day for Day6 {
             }
         }
 
-        let ops: Vec<Ops> = self
-            .0
+        let ops: Vec<Ops> = input
             .lines()
             .last()
             .unwrap()
@@ -102,7 +95,7 @@ impl Day for Day6 {
                 Ops::Multiply => lists[i].iter().product(),
             };
         }
-        total.to_string()
+        total
     }
 }
 
@@ -118,30 +111,28 @@ mod tests {
     #[test]
     fn test_part1() {
         assert_eq!(
-            Day6::init(
+            Day6::part1(
                 "123 328  51 64 
  45 64  387 23 
   6 98  215 314
 *   +   *   +  
 "
-            )
-            .part1(),
-            "4277556"
+            ),
+            4277556
         );
     }
 
     #[test]
     fn test_part2() {
         assert_eq!(
-            Day6::init(
+            Day6::part2(
                 "123 328  51 64 
  45 64  387 23 
   6 98  215 314
 *   +   *   +  
 "
-            )
-            .part2(),
-            "3263827"
+            ),
+            3263827
         );
     }
 }

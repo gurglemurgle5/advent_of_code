@@ -3,7 +3,7 @@ pub mod input_manager;
 pub mod intcode;
 pub mod prelude;
 
-use std::ops::RangeInclusive;
+use std::{fmt::Display, ops::RangeInclusive};
 
 #[must_use]
 pub fn gcd(a: i32, b: i32) -> i32 {
@@ -54,42 +54,91 @@ pub trait Year {
     fn day(day: u8) -> Option<DayHandle>;
 }
 
+#[allow(unused_variables)]
 pub trait Day
 where
     Self: 'static,
 {
-    /// Init the struct using the provided input. Benchmark timing starts when this is called. This
-    /// is a good place to do calculations that are used for both parts
-    fn init(input: &str) -> Box<dyn Day>
-    where
-        Self: Sized;
+    type Output: Into<DayOutput>;
 
-    // Return the output for part 1.
-    // Note that part 2 may be called before part 1 is, if part 1 ever gets called
-    fn part1(&self) -> String {
-        "Unimplimented".to_string()
+    fn part1(input: &str) -> Self::Output;
+
+    fn part2(input: &str) -> Self::Output;
+}
+
+#[derive(Debug, PartialEq, Eq)]
+pub enum DayOutput {
+    Signed(i64),
+    Unsigned(u64),
+    USize(usize),
+    String(String),
+}
+
+impl Display for DayOutput {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::Signed(val) => val.fmt(f),
+            Self::Unsigned(val) => val.fmt(f),
+            Self::USize(val) => val.fmt(f),
+            Self::String(val) => val.fmt(f),
+        }
     }
+}
 
-    // Return the output for part 2. Benchmark timing ends after this is called.
-    fn part2(&self) -> String {
-        "Unimplimented".to_string()
+impl From<i32> for DayOutput {
+    fn from(value: i32) -> Self {
+        DayOutput::Signed(value.into())
+    }
+}
+
+impl From<u32> for DayOutput {
+    fn from(value: u32) -> Self {
+        DayOutput::Unsigned(value.into())
+    }
+}
+
+impl From<i64> for DayOutput {
+    fn from(value: i64) -> Self {
+        DayOutput::Signed(value)
+    }
+}
+
+impl From<u64> for DayOutput {
+    fn from(value: u64) -> Self {
+        DayOutput::Unsigned(value)
+    }
+}
+
+impl From<usize> for DayOutput {
+    fn from(value: usize) -> Self {
+        DayOutput::USize(value)
+    }
+}
+
+impl From<String> for DayOutput {
+    fn from(value: String) -> Self {
+        DayOutput::String(value)
     }
 }
 
 pub struct DayHandle {
-    day_fn: Box<DayFn>,
+    part1_fn: &'static dyn Fn(&str) -> DayOutput,
+    part2_fn: &'static dyn Fn(&str) -> DayOutput,
 }
 
-type DayFn = dyn Fn(&str) -> Box<dyn Day>;
-
+// we have dyn at home
 impl DayHandle {
-    pub fn new<T: Fn(&str) -> Box<dyn Day> + 'static>(fun: T) -> DayHandle {
-        DayHandle {
-            day_fn: Box::new(fun),
-        }
+    pub const fn new<T: Day>() -> DayHandle {
+        let part1_fn = &|input: &str| T::part1(input).into();
+        let part2_fn = &|input: &str| T::part2(input).into();
+        DayHandle { part1_fn, part2_fn }
     }
 
-    pub fn init_day(&self, input: &str) -> Box<dyn Day> {
-        (self.day_fn)(input)
+    pub fn part1(&self, input: &str) -> DayOutput {
+        (self.part1_fn)(input)
+    }
+
+    pub fn part2(&self, input: &str) -> DayOutput {
+        (self.part2_fn)(input)
     }
 }

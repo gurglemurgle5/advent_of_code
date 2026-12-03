@@ -29,30 +29,14 @@ const POWS: &[u64] = &[
     1_000_000_000,
 ];
 
-pub struct Day2(Box<[RangeInclusive<u64>]>);
+pub struct Day2;
 
 impl Day for Day2 {
-    fn init(input: &str) -> Box<dyn Day>
-    where
-        Self: Sized,
-    {
-        Box::new(Self(
-            input
-                .trim()
-                .split(',')
-                .map(|range| {
-                    let (left, right) = range.split_once('-').unwrap();
-                    let left = left.parse().unwrap();
-                    let right = right.parse().unwrap();
-                    left..=right
-                })
-                .collect(),
-        ))
-    }
+    type Output = u64;
 
-    fn part1(&self) -> String {
+    fn part1(input: &str) -> Self::Output {
         let mut invalid = 0;
-        for range in &self.0 {
+        for range in calc(input) {
             for num in range.clone() {
                 let len = num.ilog10() + 1;
                 if len.is_multiple_of(2) {
@@ -68,12 +52,12 @@ impl Day for Day2 {
                 }
             }
         }
-        invalid.to_string()
+        invalid
     }
 
-    fn part2(&self) -> String {
+    fn part2(input: &str) -> Self::Output {
         let mut invalid = 0;
-        for range in &self.0 {
+        for range in calc(input) {
             for num in range.clone() {
                 let len = num.ilog10() + 1;
 
@@ -93,8 +77,21 @@ impl Day for Day2 {
                 }
             }
         }
-        invalid.to_string()
+        invalid
     }
+}
+
+fn calc(input: &str) -> Box<[RangeInclusive<u64>]> {
+    input
+        .trim()
+        .split(',')
+        .map(|range| {
+            let (left, right) = range.split_once('-').unwrap();
+            let left = left.parse().unwrap();
+            let right = right.parse().unwrap();
+            left..=right
+        })
+        .collect()
 }
 
 #[cfg(test)]
@@ -103,11 +100,21 @@ mod tests {
 
     #[test]
     fn test_part1() {
-        assert_eq!(Day2::init("11-22,95-115,998-1012,1188511880-1188511890,222220-222224,1698522-1698528,446443-446449,38593856-38593862,565653-565659,824824821-824824827,2121212118-2121212124").part1(), "1227775554");
+        assert_eq!(
+            Day2::part1(
+                "11-22,95-115,998-1012,1188511880-1188511890,222220-222224,1698522-1698528,446443-446449,38593856-38593862,565653-565659,824824821-824824827,2121212118-2121212124"
+            ),
+            1227775554
+        );
     }
 
     #[test]
     fn test_part2() {
-        assert_eq!(Day2::init("11-22,95-115,998-1012,1188511880-1188511890,222220-222224,1698522-1698528,446443-446449,38593856-38593862,565653-565659,824824821-824824827,2121212118-2121212124").part2(), "4174379265");
+        assert_eq!(
+            Day2::part2(
+                "11-22,95-115,998-1012,1188511880-1188511890,222220-222224,1698522-1698528,446443-446449,38593856-38593862,565653-565659,824824821-824824827,2121212118-2121212124"
+            ),
+            4174379265
+        );
     }
 }

@@ -1,17 +1,12 @@
 use aoc_utils::prelude::*;
 
-pub struct Day3(String);
+pub struct Day3;
 
 impl Day for Day3 {
-    fn init(input: &str) -> Box<dyn Day>
-    where
-        Self: Sized,
-    {
-        Box::new(Self(input.into()))
-    }
+    type Output = i32;
 
-    fn part1(&self) -> String {
-        let grid: Grid<char> = self.0.parse().unwrap();
+    fn part1(input: &str) -> i32 {
+        let grid: Grid<char> = input.parse().unwrap();
 
         let mut total = 0;
 
@@ -33,11 +28,11 @@ impl Day for Day3 {
             }
         }
 
-        total.to_string()
+        total
     }
 
-    fn part2(&self) -> String {
-        let grid: Grid<char> = self.0.parse().unwrap();
+    fn part2(input: &str) -> i32 {
+        let grid: Grid<char> = input.parse().unwrap();
 
         let mut total = 0;
 
@@ -67,7 +62,7 @@ impl Day for Day3 {
             }
         }
 
-        total.to_string()
+        total
     }
 }
 
@@ -78,23 +73,22 @@ mod tests {
     #[test]
     fn test_part1() {
         assert_eq!(
-            Day3::init(
+            Day3::part1(
                 "#...#
 .....
 .....
 .....
 #...#
 "
-            )
-            .part1(),
-            "1"
+            ),
+            1
         );
     }
 
     #[test]
     fn test_part2() {
         assert_eq!(
-            Day3::init(
+            Day3::part2(
                 "#..#..#
 .......
 .......
@@ -103,13 +97,12 @@ mod tests {
 .......
 #..#..#
 "
-            )
-            .part2(),
-            "6"
+            ),
+            6
         );
 
         assert_eq!(
-            Day3::init(
+            Day3::part2(
                 "..#....
 ....#..
 .#....#
@@ -118,22 +111,20 @@ mod tests {
 ..#....
 ....#..
 "
-            )
-            .part2(),
-            "6"
+            ),
+            6
         );
 
         assert_eq!(
-            Day3::init(
+            Day3::part2(
                 "#.###
 .##.#
 ##.##
 .#.#.
 .##.#
 "
-            )
-            .part2(),
-            "5"
+            ),
+            5
         );
     }
 }

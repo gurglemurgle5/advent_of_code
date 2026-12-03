@@ -1,17 +1,12 @@
 use aoc_utils::Day;
 
-pub struct Day5(String);
+pub struct Day5;
 
 impl Day for Day5 {
-    fn init(input: &str) -> Box<dyn Day>
-    where
-        Self: Sized,
-    {
-        Box::new(Self(input.into()))
-    }
+    type Output = usize;
 
-    fn part1(&self) -> String {
-        self.0
+    fn part1(input: &str) -> usize {
+        input
             .lines()
             .filter(|line| {
                 let vowels = line.chars().filter(|char| "aeiou".contains(*char)).count();
@@ -36,7 +31,10 @@ impl Day for Day5 {
                 false
             })
             .count()
-            .to_string()
+    }
+
+    fn part2(input: &str) -> Self::Output {
+        todo!()
     }
 
     // fn part2(&self) -> String {
@@ -56,11 +54,11 @@ mod tests {
 
     #[test]
     fn test_part1() {
-        assert_eq!(Day5::init("ugknbfddgicrmopn").part1(), "1");
-        assert_eq!(Day5::init("aaa").part1(), "1");
-        assert_eq!(Day5::init("jchzalrnumimnmhp").part1(), "0");
-        assert_eq!(Day5::init("haegwjzuvuyypxyu").part1(), "0");
-        assert_eq!(Day5::init("dvszwmarrgswjxmb").part1(), "0");
+        assert_eq!(Day5::part1("ugknbfddgicrmopn"), 1);
+        assert_eq!(Day5::part1("aaa"), 1);
+        assert_eq!(Day5::part1("jchzalrnumimnmhp"), 0);
+        assert_eq!(Day5::part1("haegwjzuvuyypxyu"), 0);
+        assert_eq!(Day5::part1("dvszwmarrgswjxmb"), 0);
     }
 
     // #[test]

@@ -2,19 +2,13 @@ use std::collections::HashSet;
 
 use aoc_utils::Day;
 
-pub struct Day8(String);
+pub struct Day8;
 
 impl Day for Day8 {
-    fn init(input: &str) -> Box<dyn Day>
-    where
-        Self: Sized,
-    {
-        Box::new(Self(input.into()))
-    }
+    type Output = u64;
 
-    fn part1(&self) -> String {
-        let junction_boxes: Vec<(u64, u64, u64)> = self
-            .0
+    fn part1(input: &str) -> u64 {
+        let junction_boxes: Vec<(u64, u64, u64)> = input
             .lines()
             .map(|line| {
                 let (x, right) = line.split_once(',').unwrap();
@@ -50,12 +44,11 @@ impl Day for Day8 {
 
         // println!("{sizes:?}");
 
-        sizes.iter().rev().take(3).product::<u64>().to_string()
+        sizes.iter().rev().take(3).product::<u64>()
     }
 
-    fn part2(&self) -> String {
-        let junction_boxes: Vec<(u64, u64, u64)> = self
-            .0
+    fn part2(input: &str) -> u64 {
+        let junction_boxes: Vec<(u64, u64, u64)> = input
             .lines()
             .map(|line| {
                 let (x, right) = line.split_once(',').unwrap();
@@ -97,7 +90,7 @@ impl Day for Day8 {
         }
 
         let (left, right) = result.unwrap();
-        (left.0 * right.0).to_string()
+        left.0 * right.0
     }
 }
 
@@ -174,7 +167,7 @@ mod tests {
     #[test]
     fn test_part1() {
         assert_eq!(
-            Day8::init(
+            Day8::part1(
                 "162,817,812
 57,618,57
 906,360,560
@@ -196,16 +189,15 @@ mod tests {
 984,92,344
 425,690,689
 "
-            )
-            .part1(),
-            "40"
+            ),
+            40
         );
     }
 
     #[test]
     fn test_part2() {
         assert_eq!(
-            Day8::init(
+            Day8::part2(
                 "162,817,812
 57,618,57
 906,360,560
@@ -227,9 +219,8 @@ mod tests {
 984,92,344
 425,690,689
 "
-            )
-            .part2(),
-            "25272"
+            ),
+            25272
         );
     }
 }

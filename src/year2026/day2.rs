@@ -10,20 +10,15 @@ const WAYPOINTS_REVERSE: [char; 6] = {
     waypoints
 };
 
-pub struct Day2(String);
+pub struct Day2;
 
 impl Day for Day2 {
-    fn init(input: &str) -> Box<dyn Day>
-    where
-        Self: Sized,
-    {
-        Box::new(Day2(input.to_owned()))
-    }
+    type Output = usize;
 
-    fn part1(&self) -> String {
+    fn part1(input: &str) -> usize {
         let mut dist = 0;
 
-        for dest in self.0.trim().chars() {
+        for dest in input.trim().chars() {
             loop {
                 dist += 1;
                 let current = WAYPOINTS[dist % WAYPOINTS.len()];
@@ -32,13 +27,13 @@ impl Day for Day2 {
                 }
             }
         }
-        dist.to_string()
+        dist
     }
 
-    fn part2(&self) -> String {
+    fn part2(input: &str) -> usize {
         let mut counts: HashMap<char, usize> = HashMap::new();
 
-        for char in self.0.trim().chars() {
+        for char in input.trim().chars() {
             *counts.entry(char).or_default() += 1;
         }
 
@@ -60,7 +55,7 @@ impl Day for Day2 {
                 }
             }
         }
-        dist.to_string()
+        dist
     }
 }
 
@@ -70,17 +65,17 @@ mod tests {
 
     #[test]
     fn test_part1() {
-        assert_eq!(Day2::init("obbvb").part1(), "16");
-        assert_eq!(Day2::init("roygbv").part1(), "11");
-        assert_eq!(Day2::init("vbgyor").part1(), "30");
-        assert_eq!(Day2::init("vvvvvv").part1(), "35");
+        assert_eq!(Day2::part1("obbvb"), 16);
+        assert_eq!(Day2::part1("roygbv"), 11);
+        assert_eq!(Day2::part1("vbgyor"), 30);
+        assert_eq!(Day2::part1("vvvvvv"), 35);
     }
 
     #[test]
     fn test_part2() {
-        assert_eq!(Day2::init("rybryb").part2(), "32");
-        assert_eq!(Day2::init("vrvbvg").part2(), "33");
-        assert_eq!(Day2::init("groovyyoyo").part2(), "55");
-        assert_eq!(Day2::init("roygbvroygbvroygbv").part2(), "103");
+        assert_eq!(Day2::part2("rybryb"), 32);
+        assert_eq!(Day2::part2("vrvbvg"), 33);
+        assert_eq!(Day2::part2("groovyyoyo"), 55);
+        assert_eq!(Day2::part2("roygbvroygbvroygbv"), 103);
     }
 }

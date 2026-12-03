@@ -1,17 +1,12 @@
 use aoc_utils::Day;
 
-pub struct Day4(String);
+pub struct Day4;
 
 impl Day for Day4 {
-    fn init(input: &str) -> Box<dyn Day>
-    where
-        Self: Sized,
-    {
-        Box::new(Self(input.into()))
-    }
+    type Output = i32;
 
-    fn part1(&self) -> String {
-        let grid: Vec<Vec<char>> = self.0.lines().map(|line| line.chars().collect()).collect();
+    fn part1(input: &str) -> i32 {
+        let grid: Vec<Vec<char>> = input.lines().map(|line| line.chars().collect()).collect();
 
         let mut total = 0;
 
@@ -45,11 +40,11 @@ impl Day for Day4 {
             }
         }
 
-        total.to_string()
+        total
     }
 
-    fn part2(&self) -> String {
-        let mut grid: Vec<Vec<char>> = self.0.lines().map(|line| line.chars().collect()).collect();
+    fn part2(input: &str) -> i32 {
+        let mut grid: Vec<Vec<char>> = input.lines().map(|line| line.chars().collect()).collect();
 
         let mut total = 0;
 
@@ -94,7 +89,7 @@ impl Day for Day4 {
             }
         }
 
-        total.to_string()
+        total
     }
 }
 
@@ -105,7 +100,7 @@ mod tests {
     #[test]
     fn test_part1() {
         assert_eq!(
-            Day4::init(
+            Day4::part1(
                 "..@@.@@@@.
 @@@.@.@.@@
 @@@@@.@.@@
@@ -117,16 +112,15 @@ mod tests {
 .@@@@@@@@.
 @.@.@@@.@.
 "
-            )
-            .part1(),
-            "13"
+            ),
+            13
         );
     }
 
     #[test]
     fn test_part2() {
         assert_eq!(
-            Day4::init(
+            Day4::part2(
                 "..@@.@@@@.
 @@@.@.@.@@
 @@@@@.@.@@
@@ -138,9 +132,8 @@ mod tests {
 .@@@@@@@@.
 @.@.@@@.@.
 "
-            )
-            .part2(),
-            "43"
+            ),
+            43
         );
     }
 }

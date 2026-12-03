@@ -1,17 +1,12 @@
 use aoc_utils::Day;
 
-pub struct Day12(String);
+pub struct Day12;
 
 impl Day for Day12 {
-    fn init(input: &str) -> Box<dyn Day>
-    where
-        Self: Sized,
-    {
-        Box::new(Self(input.into()))
-    }
+    type Output = i32;
 
-    fn part1(&self) -> String {
-        let shapes = self.0.lines().take(30);
+    fn part1(input: &str) -> i32 {
+        let shapes = input.lines().take(30);
         let mut shape_sizes: Vec<usize> = vec![0];
         for line in shapes {
             if line.is_empty() {
@@ -22,8 +17,7 @@ impl Day for Day12 {
             }
         }
 
-        let regions: Box<[(usize, usize, Box<[usize]>)]> = self
-            .0
+        let regions: Box<[(usize, usize, Box<[usize]>)]> = input
             .lines()
             .skip(30)
             .map(|line| {
@@ -61,7 +55,11 @@ impl Day for Day12 {
             panic!("whoops")
         }
 
-        total_valid.to_string()
+        total_valid
+    }
+
+    fn part2(input: &str) -> Self::Output {
+        todo!()
     }
 }
 

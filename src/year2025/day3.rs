@@ -1,17 +1,12 @@
 use aoc_utils::Day;
 
-pub struct Day3(String);
+pub struct Day3;
 
 impl Day for Day3 {
-    fn init(input: &str) -> Box<dyn Day>
-    where
-        Self: Sized,
-    {
-        Box::new(Self(input.into()))
-    }
+    type Output = u64;
 
-    fn part1(&self) -> String {
-        self.0
+    fn part1(input: &str) -> u64 {
+        input
             .lines()
             .map(|line| {
                 let len = line.len();
@@ -25,14 +20,13 @@ impl Day for Day3 {
                         );
 
                 let right = line.chars().skip(left_index + 1).max().unwrap();
-                ((left as u8 - b'0') * 10 + (right as u8 - b'0')) as u16
+                ((left as u8 - b'0') * 10 + (right as u8 - b'0')) as u64
             })
-            .sum::<u16>()
-            .to_string()
+            .sum::<u64>()
     }
 
-    fn part2(&self) -> String {
-        self.0
+    fn part2(input: &str) -> u64 {
+        input
             .lines()
             .map(|line| {
                 let len = line.len();
@@ -51,7 +45,6 @@ impl Day for Day3 {
                     .fold(0, |num, char| num * 10 + (char as u8 - b'0') as u64)
             })
             .sum::<u64>()
-            .to_string()
     }
 }
 
@@ -62,18 +55,16 @@ mod tests {
     #[test]
     fn test_part1() {
         assert_eq!(
-            Day3::init("987654321111111\n811111111111119\n234234234234278\n818181911112111")
-                .part1(),
-            "357"
+            Day3::part1("987654321111111\n811111111111119\n234234234234278\n818181911112111"),
+            357
         );
     }
 
     #[test]
     fn test_part2() {
         assert_eq!(
-            Day3::init("987654321111111\n811111111111119\n234234234234278\n818181911112111")
-                .part2(),
-            "3121910778619"
+            Day3::part2("987654321111111\n811111111111119\n234234234234278\n818181911112111"),
+            3121910778619
         );
     }
 }

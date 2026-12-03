@@ -22,8 +22,8 @@ impl ToTokens for Year {
         let day_struct_idents = self.days.iter().map(|day| day.struct_ident());
 
         tokens.extend(quote! {
-            pub mod #year_mod_ident {
-                use aoc_utils::{Day, DayHandle, Year};
+            mod #year_mod_ident {
+                use aoc_utils::{DayHandle, Year};
 
                 #( #days )*
 
@@ -32,7 +32,7 @@ impl ToTokens for Year {
                 impl Year for #year_struct_ident {
                     fn day(day: u8) -> Option<DayHandle> {
                         Some(match day {
-                            #( #day_numbers => DayHandle::new(#day_mod_idents::#day_struct_idents::init), )*
+                            #( #day_numbers => DayHandle::new::<#day_mod_idents::#day_struct_idents>(), )*
                             _ => return None,
                         })
                     }

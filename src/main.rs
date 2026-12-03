@@ -43,11 +43,10 @@ fn main() {
         Commands::Run { year, day } => {
             if let Some(day_handle) = get_day(year, day) {
                 let input = input_manager.get_input(year, day);
-                let day = day_handle.init_day(&input);
-                println!("Part 1: {}", day.part1());
-                println!("Part 2: {}", day.part2());
+                println!("Part 1: {}", day_handle.part1(&input));
+                println!("Part 2: {}", day_handle.part2(&input));
             } else {
-                eprintln!("Day specificed not implimented!");
+                eprintln!("Day specified not implemented!");
                 exit(1);
             }
         }
@@ -70,14 +69,13 @@ fn main() {
                 let input = input_manager.get_input(year, day);
                 let now = Instant::now();
                 for _ in 0..runs {
-                    let day = black_box(day_handle.init_day(&input));
-                    black_box(day.part1());
-                    black_box(day.part2());
+                    black_box(day_handle.part1(&input));
+                    black_box(day_handle.part2(&input));
                 }
                 let duration = now.elapsed();
                 println!("Time elapsed: {:?}", duration / runs);
             } else {
-                eprintln!("Day specificed not implimented!");
+                eprintln!("Day specified not implemented!");
                 exit(1);
             }
         }

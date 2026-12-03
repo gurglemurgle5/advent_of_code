@@ -2,37 +2,32 @@ use std::collections::HashMap;
 
 use aoc_utils::Day;
 
-pub struct Day11(String);
+pub struct Day11;
 
 impl Day for Day11 {
-    fn init(input: &str) -> Box<dyn Day>
-    where
-        Self: Sized,
-    {
-        Box::new(Self(input.into()))
-    }
+    type Output = u64;
 
-    fn part1(&self) -> String {
+    fn part1(input: &str) -> u64 {
         let mut devices = HashMap::new();
-        for line in self.0.lines() {
+        for line in input.lines() {
             let (device, others) = line.split_once(": ").unwrap();
             let others: Box<[&str]> = others.split(' ').collect();
             devices.insert(device, others);
         }
 
-        get_paths_to_out(&devices, "you").to_string()
+        get_paths_to_out(&devices, "you")
     }
 
-    fn part2(&self) -> String {
+    fn part2(input: &str) -> u64 {
         let mut devices = HashMap::new();
         let mut results = HashMap::new();
-        for line in self.0.lines() {
+        for line in input.lines() {
             let (device, others) = line.split_once(": ").unwrap();
             let others: Box<[&str]> = others.split(' ').collect();
             devices.insert(device, others);
         }
 
-        get_paths_to_out_filtered(&devices, "svr", false, false, &mut results).to_string()
+        get_paths_to_out_filtered(&devices, "svr", false, false, &mut results)
     }
 }
 
@@ -84,7 +79,7 @@ mod tests {
     #[test]
     fn test_part1() {
         assert_eq!(
-            Day11::init(
+            Day11::part1(
                 "aaa: you hhh
 you: bbb ccc
 bbb: ddd eee
@@ -96,16 +91,15 @@ ggg: out
 hhh: ccc fff iii
 iii: out
 "
-            )
-            .part1(),
-            "5"
+            ),
+            5
         );
     }
 
     #[test]
     fn test_part2() {
         assert_eq!(
-            Day11::init(
+            Day11::part2(
                 "svr: aaa bbb
 aaa: fft
 fft: ccc
@@ -120,9 +114,8 @@ fff: ggg hhh
 ggg: out
 hhh: out
 "
-            )
-            .part2(),
-            "2"
+            ),
+            2
         );
     }
 }
