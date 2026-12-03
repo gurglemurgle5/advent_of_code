@@ -10,20 +10,16 @@ impl Day for Day2 {
     fn part1(input: &str) -> i32 {
         let presents: Vec<Present> = input.lines().map(|line| line.parse().unwrap()).collect();
 
-        let total = presents
+        presents
             .iter()
             .map(|present| present.surface_area_plus_slack())
-            .sum();
-
-        total
+            .sum()
     }
 
     fn part2(input: &str) -> i32 {
         let presents: Vec<Present> = input.lines().map(|line| line.parse().unwrap()).collect();
 
-        let total = presents.iter().map(|present| present.ribbon()).sum();
-
-        total
+        presents.iter().map(|present| present.ribbon()).sum()
     }
 }
 

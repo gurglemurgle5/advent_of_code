@@ -14,7 +14,7 @@ impl Day for Day1 {
                 total -= 1;
             }
         }
-        total.into()
+        total
     }
 
     fn part2(input: &str) -> Self::Output {
