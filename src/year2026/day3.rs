@@ -15,23 +15,18 @@ impl Day for Day3 {
 
         let mut total = 0;
 
-        for y in 0..grid.height() {
+        for y in 0..(grid.height() - 1) {
             for x in 0..(grid.width() - 1) {
                 if grid[(x, y)] == '.' {
                     continue;
                 }
                 for x2 in (x + 1)..grid.width() {
-                    let length = x2 - x;
-                    let y2 = y + length;
+                    let y2 = y + x2 - x;
                     if y2 >= grid.height() {
                         continue;
                     }
 
-                    if grid[(x, y)] == '#'
-                        && grid[(x2, y)] == '#'
-                        && grid[(x, y2)] == '#'
-                        && grid[(x2, y2)] == '#'
-                    {
+                    if grid[(x2, y)] == '#' && grid[(x, y2)] == '#' && grid[(x2, y2)] == '#' {
                         total += 1;
                     }
                 }
@@ -51,15 +46,20 @@ impl Day for Day3 {
                 if grid[(x, y)] == '.' {
                     continue;
                 }
-                for x2 in (x + 1)..grid.width() {
-                    for y2 in (y)..grid.height() {
+                for y2 in (y)..(grid.height().min(y + x + 1)) {
+                    let dy = y2 - y;
+                    for x2 in (x + 1)..(grid.width().min(grid.height() + x - y2)) {
                         if grid[(x2, y2)] == '.' {
                             continue;
                         }
-                        let Some((x3, y3, x4, y4)) = calc(x, y, x2, y2) else {
-                            continue;
-                        };
-                        if grid.get(x3, y3) == Some(&'#') && grid.get(x4, y4) == Some(&'#') {
+                        let dx = x2 - x;
+
+                        let x3 = x - dy;
+                        let y3 = y + dx;
+                        let x4 = x2 - dy;
+                        let y4 = y2 + dx;
+
+                        if grid[(x3, y3)] == '#' && grid[(x4, y4)] == '#' {
                             total += 1;
                         }
                     }
@@ -69,16 +69,6 @@ impl Day for Day3 {
 
         total.to_string()
     }
-}
-
-fn calc(x1: usize, y1: usize, x2: usize, y2: usize) -> Option<(usize, usize, usize, usize)> {
-    let x3 = (x1 + y1).checked_sub(y2)?;
-    let y3 = (y1 + x2).checked_sub(x1)?;
-
-    let x4 = (x2 + y1).checked_sub(y2)?;
-    let y4 = (y2 + x2).checked_sub(x1)?;
-
-    Some((x3, y3, x4, y4))
 }
 
 #[cfg(test)]
