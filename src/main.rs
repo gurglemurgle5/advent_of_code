@@ -73,14 +73,18 @@ fn main() {
                     black_box(day_handle.part1(&input));
                 }
                 let duration = now.elapsed();
-                println!("Part 1 - Average duration: {:?}", duration / runs);
+                let part1_average = duration / runs;
+                println!("Part 1 - Average duration: {part1_average:?}");
 
                 let now = Instant::now();
                 for _ in 0..runs {
                     black_box(day_handle.part2(&input));
                 }
                 let duration = now.elapsed();
-                println!("Part 2 - Average duration: {:?}", duration / runs);
+                let part2_average = duration / runs;
+                println!("Part 2 - Average duration: {part2_average:?}");
+
+                println!("Total average: {:?}", part1_average + part2_average);
             } else {
                 eprintln!("Day specified not implemented!");
                 exit(1);
