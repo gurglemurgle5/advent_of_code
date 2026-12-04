@@ -5,8 +5,6 @@ use aoc_utils::Day;
 pub struct Day11;
 
 impl Day for Day11 {
-    type Output = u64;
-
     fn part1(input: &str) -> u64 {
         let mut devices = HashMap::new();
         for line in input.lines() {

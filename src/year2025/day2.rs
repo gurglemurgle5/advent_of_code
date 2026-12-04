@@ -32,9 +32,7 @@ const POWS: &[u64] = &[
 pub struct Day2;
 
 impl Day for Day2 {
-    type Output = u64;
-
-    fn part1(input: &str) -> Self::Output {
+    fn part1(input: &str) -> u64 {
         let mut invalid = 0;
         for range in calc(input) {
             for num in range.clone() {
@@ -55,7 +53,7 @@ impl Day for Day2 {
         invalid
     }
 
-    fn part2(input: &str) -> Self::Output {
+    fn part2(input: &str) -> u64 {
         let mut invalid = 0;
         for range in calc(input) {
             for num in range.clone() {

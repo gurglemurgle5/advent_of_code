@@ -3,9 +3,7 @@ use aoc_utils::prelude::*;
 pub struct Day1;
 
 impl Day for Day1 {
-    type Output = i32;
-
-    fn part1(input: &str) -> Self::Output {
+    fn part1(input: &str) -> i32 {
         let mut total = 0;
         for char in input.chars() {
             if char == '(' {
@@ -17,7 +15,7 @@ impl Day for Day1 {
         total
     }
 
-    fn part2(input: &str) -> Self::Output {
+    fn part2(input: &str) -> i32 {
         let mut total = 0;
         for (i, char) in input.chars().enumerate() {
             if char == '(' {

@@ -59,11 +59,9 @@ pub trait Day
 where
     Self: 'static,
 {
-    type Output: Into<DayOutput>;
+    fn part1(input: &str) -> impl Into<DayOutput>;
 
-    fn part1(input: &str) -> Self::Output;
-
-    fn part2(input: &str) -> Self::Output;
+    fn part2(input: &str) -> impl Into<DayOutput>;
 }
 
 #[derive(Debug, PartialEq, Eq)]
@@ -121,12 +119,18 @@ impl From<String> for DayOutput {
     }
 }
 
+impl From<!> for DayOutput {
+    fn from(value: !) -> Self {
+        value
+    }
+}
+
+// we have dyn at home
 pub struct DayHandle {
     part1_fn: &'static dyn Fn(&str) -> DayOutput,
     part2_fn: &'static dyn Fn(&str) -> DayOutput,
 }
 
-// we have dyn at home
 impl DayHandle {
     pub const fn new<T: Day>() -> DayHandle {
         let part1_fn = &|input: &str| T::part1(input).into();

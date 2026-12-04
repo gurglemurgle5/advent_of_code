@@ -5,8 +5,6 @@ use aoc_utils::{Day, range_reduce};
 pub struct Day5;
 
 impl Day for Day5 {
-    type Output = u64;
-
     fn part1(input: &str) -> u64 {
         let (ranges, ids) = input.split_once("\n\n").unwrap();
         let ranges: Vec<RangeInclusive<u64>> = ranges
