@@ -5,8 +5,6 @@ use aoc_utils::prelude::*;
 pub struct Day1;
 
 impl Day for Day1 {
-    type Output = u32;
-
     fn part1(input: &str) -> u32 {
         let mut counts: HashMap<u32, u32> = HashMap::new();
 

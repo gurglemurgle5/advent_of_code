@@ -3,8 +3,6 @@ use aoc_utils::{Day, grid::Grid};
 pub struct Day6;
 
 impl Day for Day6 {
-    type Output = u64;
-
     fn part1(input: &str) -> u64 {
         let mut lists: Vec<Vec<u64>> = Vec::new();
 

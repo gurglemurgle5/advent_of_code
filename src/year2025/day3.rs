@@ -3,8 +3,6 @@ use aoc_utils::Day;
 pub struct Day3;
 
 impl Day for Day3 {
-    type Output = u64;
-
     fn part1(input: &str) -> u64 {
         input
             .lines()

@@ -1,3 +1,5 @@
+#![allow(refining_impl_trait)]
+
 use aoc_utils::{DayHandle, Year};
 
 include! { concat!(env!("OUT_DIR"), "/generated.rs") }

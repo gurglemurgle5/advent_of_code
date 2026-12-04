@@ -5,8 +5,6 @@ use aoc_utils::Day;
 pub struct Day8;
 
 impl Day for Day8 {
-    type Output = u64;
-
     fn part1(input: &str) -> u64 {
         let junction_boxes: Vec<(u64, u64, u64)> = input
             .lines()

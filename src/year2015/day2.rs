@@ -5,8 +5,6 @@ use aoc_utils::Day;
 pub struct Day2;
 
 impl Day for Day2 {
-    type Output = i32;
-
     fn part1(input: &str) -> i32 {
         let presents: Vec<Present> = input.lines().map(|line| line.parse().unwrap()).collect();
 

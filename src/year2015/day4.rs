@@ -5,8 +5,6 @@ use aoc_utils::Day;
 pub struct Day4;
 
 impl Day for Day4 {
-    type Output = i32;
-
     fn part1(input: &str) -> i32 {
         let input = input.trim();
         let mut num = 0;

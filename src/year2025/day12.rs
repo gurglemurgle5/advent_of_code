@@ -3,8 +3,6 @@ use aoc_utils::Day;
 pub struct Day12;
 
 impl Day for Day12 {
-    type Output = i32;
-
     fn part1(input: &str) -> i32 {
         let shapes = input.lines().take(30);
         let mut shape_sizes: Vec<usize> = vec![0];
@@ -58,7 +56,7 @@ impl Day for Day12 {
         total_valid
     }
 
-    fn part2(input: &str) -> Self::Output {
+    fn part2(input: &str) -> ! {
         todo!()
     }
 }

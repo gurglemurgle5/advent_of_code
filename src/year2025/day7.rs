@@ -5,8 +5,6 @@ use aoc_utils::{Day, grid::Grid};
 pub struct Day7;
 
 impl Day for Day7 {
-    type Output = i64;
-
     fn part1(input: &str) -> i64 {
         let grid: Grid<char> = input.parse().unwrap();
         let mut beams: HashSet<usize> = HashSet::new();

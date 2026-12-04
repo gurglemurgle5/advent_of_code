@@ -3,8 +3,6 @@ use aoc_utils::Day;
 pub struct Day4;
 
 impl Day for Day4 {
-    type Output = i32;
-
     fn part1(input: &str) -> i32 {
         let grid: Vec<Vec<char>> = input.lines().map(|line| line.chars().collect()).collect();
 

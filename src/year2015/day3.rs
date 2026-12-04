@@ -5,9 +5,7 @@ use aoc_utils::Day;
 pub struct Day3;
 
 impl Day for Day3 {
-    type Output = usize;
-
-    fn part1(input: &str) -> Self::Output {
+    fn part1(input: &str) -> usize {
         let mut visited = HashSet::new();
 
         let mut x = 0;
@@ -29,7 +27,7 @@ impl Day for Day3 {
         visited.len()
     }
 
-    fn part2(input: &str) -> Self::Output {
+    fn part2(input: &str) -> usize {
         let mut visited = HashSet::new();
 
         let mut x1 = 0;

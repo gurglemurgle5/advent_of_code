@@ -13,8 +13,6 @@ const WAYPOINTS_REVERSE: [char; 6] = {
 pub struct Day2;
 
 impl Day for Day2 {
-    type Output = usize;
-
     fn part1(input: &str) -> usize {
         let mut dist = 0;
 

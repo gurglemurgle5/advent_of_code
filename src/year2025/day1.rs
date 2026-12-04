@@ -3,8 +3,6 @@ use aoc_utils::Day;
 pub struct Day1;
 
 impl Day for Day1 {
-    type Output = i32;
-
     fn part1(input: &str) -> i32 {
         let input = calc(input);
         let mut num: i32 = 50;

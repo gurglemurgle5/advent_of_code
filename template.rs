@@ -3,8 +3,6 @@ use aoc_utils::prelude::*;
 pub struct Day_;
 
 impl Day for Day_ {
-    type Output = i32;
-
     fn part1(input: &str) -> Self::Output {
         todo!();
     }

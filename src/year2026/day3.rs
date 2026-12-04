@@ -3,8 +3,6 @@ use aoc_utils::prelude::*;
 pub struct Day3;
 
 impl Day for Day3 {
-    type Output = i32;
-
     fn part1(input: &str) -> i32 {
         let grid: Grid<char> = input.parse().unwrap();
 

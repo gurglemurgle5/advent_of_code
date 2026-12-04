@@ -3,8 +3,6 @@ use aoc_utils::Day;
 pub struct Day5;
 
 impl Day for Day5 {
-    type Output = usize;
-
     fn part1(input: &str) -> usize {
         input
             .lines()
@@ -33,7 +31,7 @@ impl Day for Day5 {
             .count()
     }
 
-    fn part2(input: &str) -> Self::Output {
+    fn part2(input: &str) -> ! {
         todo!()
     }
 

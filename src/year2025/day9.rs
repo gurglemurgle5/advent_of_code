@@ -3,8 +3,6 @@ use aoc_utils::Day;
 pub struct Day9;
 
 impl Day for Day9 {
-    type Output = u64;
-
     fn part1(input: &str) -> u64 {
         let tiles: Vec<(u64, u64)> = input
             .lines()
