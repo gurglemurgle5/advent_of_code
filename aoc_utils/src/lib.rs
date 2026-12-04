@@ -127,14 +127,14 @@ impl From<!> for DayOutput {
 
 // we have dyn at home
 pub struct DayHandle {
-    part1_fn: &'static dyn Fn(&str) -> DayOutput,
-    part2_fn: &'static dyn Fn(&str) -> DayOutput,
+    part1_fn: fn(&str) -> DayOutput,
+    part2_fn: fn(&str) -> DayOutput,
 }
 
 impl DayHandle {
     pub const fn new<T: Day>() -> DayHandle {
-        let part1_fn = &|input: &str| T::part1(input).into();
-        let part2_fn = &|input: &str| T::part2(input).into();
+        let part1_fn = |input: &str| T::part1(input).into();
+        let part2_fn = |input: &str| T::part2(input).into();
         DayHandle { part1_fn, part2_fn }
     }
 
