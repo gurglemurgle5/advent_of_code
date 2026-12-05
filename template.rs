@@ -3,11 +3,11 @@ use aoc_utils::prelude::*;
 pub struct Day_;
 
 impl Day for Day_ {
-    fn part1(input: &str) -> Self::Output {
+    fn part1(input: &str) -> impl Into<DayOutput> {
         todo!();
     }
 
-    fn part2(input: &str) -> Self::Output {
+    fn part2(input: &str) -> impl Into<DayOutput> {
         todo!();
     }
 }
