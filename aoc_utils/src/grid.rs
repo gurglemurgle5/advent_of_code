@@ -54,6 +54,18 @@ impl<'a, T> Grid<T> {
     }
 }
 
+impl<T: Clone> Grid<T> {
+    pub fn new(width: usize, height: usize, val: T) -> Grid<T> {
+        let data = vec![val; width * height].into_boxed_slice();
+
+        Grid {
+            width,
+            height,
+            data,
+        }
+    }
+}
+
 #[derive(Clone, Debug)]
 pub struct Rows<'a, T> {
     rows: Range<usize>,
