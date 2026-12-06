@@ -1,4 +1,4 @@
-use std::str::FromStr;
+use std::{mem::take, str::FromStr};
 
 use aoc_utils::prelude::*;
 
@@ -13,22 +13,19 @@ impl Day for Day5 {
             .collect();
 
         let mut nums = HashSet::new();
-        nums.insert(0);
+        let mut nums_to_process = Vec::new();
+        nums_to_process.push(0);
 
-        let max_buttons_pressed = 3;
-
-        for _ in 0..max_buttons_pressed {
-            let mut new = Vec::new();
-            for &num in &nums {
+        for _ in 0..3 {
+            for num in take(&mut nums_to_process) {
                 for button in &buttons {
                     let num = button.press(num);
 
-                    if !nums.contains(&num) {
-                        new.push(num);
+                    if nums.insert(num) {
+                        nums_to_process.push(num);
                     }
                 }
             }
-            nums.extend(new);
         }
 
         nums.iter().sum()
@@ -42,30 +39,19 @@ impl Day for Day5 {
             .collect();
 
         let mut nums = HashSet::new();
-        let mut nums_to_process = HashSet::new();
-        nums_to_process.insert(0);
+        let mut nums_to_process = Vec::new();
+        nums_to_process.push(0);
 
-        let mut prev_nums = nums.clone();
-
-        loop {
-            let mut new = Vec::new();
-            for num in nums_to_process.drain() {
+        while !nums_to_process.is_empty() {
+            for num in take(&mut nums_to_process) {
                 for button in &buttons {
                     let num = button.press(num);
 
-                    if num < 10000 && !nums.contains(&num) {
-                        new.push(num);
+                    if num < 10000 && nums.insert(num) {
+                        nums_to_process.push(num);
                     }
                 }
             }
-            nums.extend(&new);
-            nums_to_process.extend(new);
-
-            if nums == prev_nums {
-                break;
-            }
-
-            prev_nums = nums.clone();
         }
 
         nums.iter().sum()
