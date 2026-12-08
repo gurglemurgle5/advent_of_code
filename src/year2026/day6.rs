@@ -1,5 +1,3 @@
-use std::fmt::format;
-
 use aoc_utils::prelude::*;
 
 pub struct Day6;
