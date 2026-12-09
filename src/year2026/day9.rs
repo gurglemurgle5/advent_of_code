@@ -15,6 +15,7 @@ impl Day for Day9 {
 
     fn part2(input: &str) -> usize {
         let mut grid: Grid<char> = input.parse().unwrap();
+        let full_cycle_len = grid.data().iter().filter(|char| **char != '#').count();
 
         derive_grid(&mut grid);
 
@@ -108,12 +109,15 @@ impl Day for Day9 {
                         let mut new_grid = grid.clone();
                         new_grid[(x, y)] = possibility;
                         derive_grid(&mut new_grid);
-                        if !new_grid.data().contains(&'.') {
+
+                        let cycle_len = cycle_len(x, y, &new_grid);
+
+                        if cycle_len == Some(full_cycle_len) {
                             grid = new_grid;
                             break 'the_big_one;
                         }
 
-                        if !is_cycle_at(x, y, &new_grid) {
+                        if cycle_len.is_none() {
                             if possible_grid.is_none() {
                                 possible_grid = Some(new_grid);
                             } else {
@@ -158,7 +162,7 @@ impl Day for Day9 {
     }
 }
 
-fn is_cycle_at(mut x: usize, mut y: usize, grid: &Grid<char>) -> bool {
+fn cycle_len(mut x: usize, mut y: usize, grid: &Grid<char>) -> Option<usize> {
     let mut previous = HashSet::new();
     previous.insert((x, y));
 
@@ -183,11 +187,11 @@ fn is_cycle_at(mut x: usize, mut y: usize, grid: &Grid<char>) -> bool {
             Dir::Right => x += 1,
         };
         if !previous.insert((x, y)) {
-            return true;
+            return Some(previous.len());
         }
         let conns = Edges::conns_from_char(grid[(x, y)]);
         if conns.count() == 0 {
-            return false;
+            return None;
         }
 
         if conns.top && dir != Dir::Down {
@@ -430,6 +434,39 @@ L..7..
 "
             ),
             290521
+        );
+    }
+
+    #[test]
+    fn test_part2() {
+        assert_eq!(
+            Day9::part2(
+                "...#..
+......
+F...F.
+L..7..
+......
+...#..
+"
+            ),
+            662985
+        );
+
+        assert_eq!(
+            Day9::part2(
+                "..........
+.|.F..|...
+..|....-..
+...L.F-..J
+L...#...-.
+.....-...|
+..7#L..|..
+|.........
+..||..-.-.
+..........
+"
+            ),
+            2663193
         );
     }
 }
